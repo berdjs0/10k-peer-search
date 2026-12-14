@@ -7,11 +7,12 @@ __pycache__/
 .ipynb_checkpoints/
 
 # pipeline artifacts (GBs) — regenerate with `make all`
-data/
-data_smoke/
-mlruns/
+/data/
+/data_smoke/
+/mlruns/
 mlflow.db
 
 # smoke-run report (synthetic data)
 docs/RESULTS_smoke.md
 docs/img/RESULTS_smoke_*
+/logs/
