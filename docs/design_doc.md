@@ -73,6 +73,10 @@ negatives) on positive pairs = two chunks of the same filing. It is self-supervi
 - ANN evaluation uses the same query chunks with exact Flat search as ground truth.
 - Each configuration is one MLflow run plus one jsonl row; `RESULTS.md` is regenerated from the logs, so the comparative table is always reproducible.
 
+## 4b. Human-judged set
+- 20 free-text queries (`judged/queries.txt`), pooled top-10 of 6 systems, 438 judgments, labels 0/1/2 by a written rule (`judged/judging_rule.md`), blind to the system.
+- Used **only for evaluation** (nDCG@10, MAP@10, MRR@10, P@10, paired tests), never for training, so the test set stays clean.
+
 ## 5. Baselines
 1. **Random** firms (lower bound; it equals the base rate of same-industry firms).
 2. **LSA**: TF-IDF (uni+bigrams, sublinear tf) + truncated SVD (256d), fitted on our corpus. Classic, strong for long domain text.
@@ -88,7 +92,7 @@ negatives) on positive pairs = two chunks of the same filing. It is self-supervi
 | bge_small | bge-small-en-v1.5 | 384 | 12 layers, 33M params, stronger on retrieval benchmarks |
 | minilm_pca128 / 64 | PCA on MiniLM | 128 / 64 | sized by the spectrum analysis |
 | minilm_int8 | dynamic int8 | 384 | query-side only; **tried, crashes on Apple Silicon (`qnnpack`)**, so vectors were compressed instead (PCA/SQ8/PQ) |
-| minilm_ft (opt.) | contrastive fine-tune | 384 | domain adaptation, same-filing positives |
+| minilm_ft | contrastive fine-tune (20k same-filing pairs) | 384 | best encoder: nDCG@10 0.455 against 0.443 for MiniLM |
 
 **Vector analytics → shrinking.** On a 50k sample we measure anisotropy (mean cosine of
 random pairs), the PCA spectrum (dims for 90/95/99% of variance), participation ratio and

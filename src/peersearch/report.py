@@ -118,7 +118,7 @@ def build_report(cfg: dict, out_md: str | None = None):
         parts.append(f"\n![pareto](img/{stem}_pareto.png)\n")
 
     co = _read(P, "comovement")
-    if not co.empty:
+    if not co.empty and "corr_text_peers" in co and co["corr_text_peers"].notna().any():
         parts.append("\n## 5. Market validation (weekly return correlation)\n")
         parts.append(_md(co, ["run", "corr_text_peers", "corr_same_sic3_random", "corr_random",
                               "n_queries_with_prices"]))
@@ -169,6 +169,13 @@ def _extra_sections(P: Paths, img: Path, stem: str) -> list[str]:
         order = ["bm25", "dense_chunks", "dense_centroid", "hybrid_convex", "hybrid_rrf", "final"]
         jd["_o"] = jd["param.system"].map({s_: i for i, s_ in enumerate(order)})
         parts.append(_md(jd.sort_values("_o"), ["param.system", "ndcg@10", "map@10", "mrr@10", "p@10", "judged@10"]))
+        pq_path = P.results / "judged_per_query.csv"
+        if pq_path.exists():
+            pq = pd.read_csv(pq_path).pivot_table(index=["qid", "query"], columns="system", values="ndcg@10").reset_index()
+            cols = [c for c in ["bm25", "dense_chunks", "dense_centroid", "hybrid_rrf", "final"] if c in pq]
+            if "final" in pq:
+                parts.append("\n**Hardest queries (lowest final nDCG@10)**\n")
+                parts.append(_md(pq.sort_values("final").head(5), ["qid", "query"] + cols))
     for table, title in [("judged_tests", "Paired significance tests on the judged set (per-query nDCG@10)"),
                          ("sic_tests", "Paired significance tests on the SIC evaluation (1000 query firms)")]:
         t = _read(P, table)

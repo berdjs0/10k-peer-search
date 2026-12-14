@@ -138,77 +138,129 @@ rationale: **[docs/design_doc.md](docs/design_doc.md)**.
 
 ## Key results
 
-Full run: **600,674 chunks** from 12,149 10-K filings (6,079 firms, 2018–2020), 1,000 query
-firms, MacBook Air M5 16 GB. All numbers are in [docs/RESULTS.md](docs/RESULTS.md).
+Full run: **600,674 chunks** from 12,149 10-K filings (6,079 firms, 2018–2020), MacBook Air M5
+16 GB. Every number below is regenerated from the logs into [docs/RESULTS.md](docs/RESULTS.md).
+Seed 42 throughout.
 
-**Search quality** (exact search; random baseline nDCG@10 = 0.031):
+### 1. Human-judged set: 20 free-text queries, 438 pooled judgments (0–2)
 
-| encoder | dim | best aggregation | nDCG@10 | P@10 (SIC-3) | Hit@10 (SIC-4) | encode, chunks/s (MPS) |
-|---|---|---|---|---|---|---|
-| LSA (TF-IDF+SVD) | 256 | centroid | 0.435 | 0.468 | 0.687 | 16,286 |
-| MiniLM-L6 | 384 | centroid | 0.443 | 0.466 | 0.704 | 248 |
-| BGE-small | 384 | centroid | 0.440 | 0.461 | 0.689 | 163 |
-| **MiniLM → PCA-128** | **128** | **centroid** | **0.448** | **0.474** | 0.717 | 248 |
-| MiniLM → PCA-64 | 64 | centroid | 0.440 | 0.465 | 0.713 | 248 |
-| MiniLM → PCA-128 | 128 | vote (chunks) | 0.435 | 0.452 | **0.740** | 248 |
+| row | system | nDCG@10 | MAP@10 | MRR@10 | P@10 |
+|---|---|---|---|---|---|
+| **baseline** | BM25 over chunks (by hand) | 0.604 | 0.537 | 0.779 | 0.600 |
+| **neural** | MiniLM→PCA-128, dense over chunks | 0.599 | 0.564 | 0.829 | 0.600 |
+| **hybrid** | RRF(BM25, dense), k = 60 | 0.733 | 0.708 | 0.929 | 0.700 |
+| **final** | RRF(BM25, dense) on the production ANN index (HNSW32+SQ8) | **0.739** | **0.706** | **0.925** | **0.700** |
+| ablation | dense, firm centroids | 0.720 | 0.652 | 0.925 | 0.660 |
+| ablation | convex 0.5·BM25 + 0.5·dense (min-max) | 0.728 | 0.672 | 0.904 | 0.680 |
 
-**Chunk index** (MiniLM vectors; firm aggregation = Chamfer; latency = one kNN query, 1 thread):
+Paired tests on per-query nDCG@10 (sign-flip permutation test with 10k permutations, Wilcoxon,
+bootstrap 95% CI):
+
+| comparison | Δ nDCG@10 | 95% CI | p (perm.) | p (Wilcoxon) | wins / losses |
+|---|---|---|---|---|---|
+| **final vs BM25** | **+0.135** | [+0.065, +0.208] | **0.003** | **0.003** | 16 / 4 |
+| hybrid RRF vs dense alone | +0.134 | [+0.025, +0.233] | 0.026 | 0.024 | 15 / 5 |
+| dense alone vs BM25 | −0.005 | [−0.124, +0.127] | 0.94 | 0.45 | 6 / 14 |
+| RRF vs convex combination | +0.005 | [−0.027, +0.038] | 0.79 | 0.97 | 8 / 9 |
+| centroid vs chunks (dense) | +0.121 | [+0.012, +0.237] | 0.052 | 0.053 | 13 / 7 |
+| final (ANN) vs hybrid (exact) | +0.007 | [−0.008, +0.026] | 0.69 | 0.95 | 3 / 3 |
+
+### 2. Peer search at scale: 1,000 query firms, SIC graded relevance (random nDCG@10 = 0.031)
+
+| encoder | dim | aggregation | nDCG@10 | P@10 (SIC-3) | MRR | Hit@10 (SIC-4) | encode, chunks/s |
+|---|---|---|---|---|---|---|---|
+| LSA (TF-IDF+SVD) | 256 | centroid | 0.435 | 0.468 | 0.594 | 0.687 | 16,286 (CPU) |
+| MiniLM-L6 | 384 | centroid | 0.443 | 0.466 | 0.623 | 0.704 | 248 (MPS) |
+| BGE-small | 384 | centroid | 0.440 | 0.461 | 0.618 | 0.689 | 163 (MPS) |
+| MiniLM→PCA-128 | 128 | centroid | 0.448 | 0.474 | 0.622 | 0.717 | 248 |
+| MiniLM→PCA-128 | 128 | vote (chunks) | 0.435 | 0.452 | 0.628 | **0.740** | 248 |
+| **MiniLM fine-tuned** (self-supervised) | 384 | centroid | **0.455** | **0.479** | **0.640** | 0.698 | 260 |
+
+Significant differences (paired tests, 1,000 queries): PCA-128 > MiniLM on nDCG (p = 0.013);
+MiniLM > LSA on MRR (p = 0.001); chunk aggregation > centroid on Hit@10 (+3 pp, p ≈ 0.003). Not
+significant: BGE vs MiniLM (p = 0.23), PCA-64 vs MiniLM (p = 0.14). The fine-tuned model is
+tested in [RESULTS, SIC significance tests](docs/RESULTS.md).
+
+### 3. Chunk index (MiniLM vectors; latency = one kNN query, 1 thread)
 
 | index | dim | recall@10 | latency p50 | index size | bytes/vector | firm nDCG@10 |
 |---|---|---|---|---|---|---|
 | Flat (exact) | 384 | 1.000 | 14.4 ms | 880 MB | 1536 | 0.433 |
 | HNSW32 | 384 | 0.983 | 0.17 ms | 1036 MB | 1808 | 0.433 |
-| HNSW32 + SQ8 | 384 | 0.976 | 0.14 ms | 376 MB | 656 | 0.434 |
 | IVF4096-PQ48 | 384 | 0.697 | 0.29 ms | 38 MB | 67 | 0.430 |
 | OPQ48-IVF4096-PQ48 | 384 | 0.752 | 0.25 ms | 39 MB | 68 | 0.432 |
 | **HNSW32 + SQ8** | **128 (PCA)** | **0.970** | **0.09 ms** | **229 MB** | **400** | **0.433** |
 
 ## Which approach is more efficient and why
 
-1. **Encoders are statistically tied on quality, so cost decides.** Across all encoders,
-   nDCG@10 lies in 0.435–0.448. With 1,000 queries the standard error of a mean nDCG is about
-   0.01, so these gaps are within noise (we do not claim BGE < MiniLM). What does differ is
-   cost. MiniLM-L6 (22M params) matches BGE-small (33M) at 1.5× the encoding speed, and after
-   PCA to 128 dims it keeps the same quality (0.448, the top value) with 3× smaller vectors.
-   Vector analytics explain why shrinking is free. MiniLM needs only 221 of 384 dims for 95%
-   of the variance (participation ratio 67). BGE is highly anisotropic: the mean cosine of a
-   random pair is 0.574, so all vectors sit in a narrow cone and cosine contrast between
-   industries is compressed. PCA centring removes the shared direction (anisotropy 0.171 → 0.000).
-2. **LSA is a surprisingly strong baseline** (0.435) and 65× faster to encode. Industry
-   vocabulary in 10-Ks ("biologics", "reinsurance", "drilling rigs") is very discriminative.
-   Neural encoders win mainly on MRR (0.623 against 0.594): the first relevant peer comes earlier.
-   LSA cannot handle free-text queries phrased in different words, and the neural models can.
-3. **Aggregation is a trade-off, not a winner-takes-all.** The firm centroid gives the best
-   ranking of the whole top-10 (nDCG, P@10). Chunk-level aggregation (vote/Chamfer) finds a
-   same-industry peer more often (Hit@10 0.740 against 0.717) because it matches a firm's
-   main business line even when the rest of its 10-K is about something else. So the centroid
-   ranks the list, and chunks provide recall plus *evidence passages* and free-text queries.
-4. **Firm-level quality is robust to ANN errors.** IVF-PQ loses 30% of chunk recall, yet firm
-   nDCG drops only from 0.433 to 0.430: aggregating over 16 query chunks averages out the misses.
-   That is why aggressive compression is safe here.
-5. **The most efficient index is HNSW32 + SQ8 on PCA-128 vectors.** Compared with HNSW on raw
-   384-d vectors it is 2× faster (0.09 against 0.17 ms) and 4.5× smaller (229 against 1036 MB),
-   with no loss in firm quality (0.433 nDCG, 94% overlap with exact peer lists). IVF-PQ is the
-   choice only under a hard memory budget: 38 MB, 23× smaller than Flat. OPQ adds +5.5 pp of
-   recall over plain PQ at the same size. Flat SQ8 without a graph is *slower* than fp32 Flat
-   on ARM (24 against 14 ms), so scalar quantisation pays off only together with a graph or IVF.
-6. **Recommended production setup:** firm → firm queries rank by **exact centroid search over
-   6,079 firm vectors** (PCA-128: 3 MB, microseconds, no ANN needed). Free-text queries and
-   evidence passages use the **HNSW32+SQ8 PCA-128 chunk index**.
+1. **Hybrid beats both of its parts.** On human judgments BM25 and dense retrieval are equal
+   (0.604 against 0.599), but their RRF fusion is +0.13 nDCG better than either (p ≈ 0.003 against BM25).
+   They fail on *different* queries: dense beats BM25 on 6 of the 20 queries and loses on 14, yet
+   the means are equal. So each method rescues the other's misses, and fusion keeps the hits of both.
+2. **RRF is chosen over a weighted sum by the data, not by taste.** The two are statistically equal
+   (p = 0.79). RRF needs no score normalisation and no weight to tune, and it is robust to BM25's
+   unbounded scale, so the simpler method wins.
+3. **The cheapest index costs nothing in quality.** Serving from HNSW32+SQ8 on PCA-128 vectors
+   (229 MB, 0.09 ms) gives the same quality as exact search, both on human labels (p = 0.69) and on
+   SIC (0.433 against 0.433). Firm-level aggregation over many query chunks absorbs ANN misses: even
+   IVF-PQ, which loses 30% of chunk recall, drops firm nDCG only from 0.433 to 0.430.
+4. **Small model plus analytics beats a bigger model.** BGE-small (33M params, 1.5× slower) is no
+   better than MiniLM (22M). Its embedding space is highly anisotropic (mean random cosine 0.574
+   against 0.171), so industry contrast is compressed. PCA-128 of MiniLM is *significantly better* than raw
+   MiniLM (p = 0.013) with 3× smaller vectors: centring removes the shared direction, and 95% of the
+   variance lives in 221 of 384 dims anyway.
+5. **Domain adaptation without labels gives the best encoder.** Contrastive fine-tuning on pairs of
+   chunks from the same 10-K (20k pairs, minutes on the laptop, no SIC labels, evaluation firms
+   excluded) lifts nDCG@10 to 0.455, the best of all encoders.
+6. **Aggregation is a trade-off.** Firm centroids give the best overall ranking (nDCG). Chunk-level
+   voting finds an exact-industry competitor more often (Hit@10 +3 pp, significant) and is what
+   produces evidence passages.
+
+**Recommended production setup:** free-text query → RRF(BM25, dense) over the HNSW32+SQ8
+PCA-128 chunk index, with evidence passages. Firm → peers → exact search over 6,079 firm centroids
+(3 MB). Next step: add the centroid ranker as a third RRF input. It was the strongest single
+dense ranker on human labels (0.720).
+
+## Error analysis
+
+Five failure modes seen while judging the pool. Per-query numbers are in
+`data/results/judged_per_query.csv`, and the five hardest queries are in
+[RESULTS §7](docs/RESULTS.md). The examples are firms that some system ranked in its top-10 and the
+judge labelled 0.
+
+| failure mode | query | wrong hits (label 0) | why | fix |
+|---|---|---|---|---|
+| **Mention, not business** | contract research organization running clinical trials | dozens of small biotechs (Aravive, Vaxart, Albireo…) | every drug developer's 10-K says "we rely on CROs to conduct our clinical trials" | down-weight risk-factor and "third-party" passages; query with the first chunks of Item 1 only |
+| **Regulatory boilerplate** | ride-hailing and on-demand transportation | truckers Covenant, Heartland, Schneider | all discuss California's gig-worker law AB5 | detect and down-weight chunks that are near-duplicates across many industries (high "commonness") |
+| **Lexical ambiguity** | bitcoin mining operations | Southern Copper, Arch Resources, Original Sixteen to One Mine | "mining" matches metal and coal miners | a cross-encoder reranker; or require all query terms ("bitcoin" + "mining") in the BM25 part |
+| **Customer / supplier confusion** | restaurant food delivery marketplace app | Shake Shack, Chipotle, Denny's | restaurants describe the delivery apps they sell through | query-time typing of the role (platform vs merchant) or reranking with a cross-encoder |
+| **Manufacturer vs retailer** | pet food and pet supplies retailer | Hormel, Pilgrim's Pride, Freshpet | the same products, the wrong side of the value chain | a cross-encoder reranker on (query, overview) pairs; SIC division as a soft feature |
+
+The same patterns show up in the SIC evaluation. For Uber the chunk-level top-10 contains Lyft,
+DoorDash and the rideshare-car lessor EVmo (code 7374, a peer that SIC would never give), but also
+the AB5 truckers.
 
 ## Hardware requirements
 
 | stage | measured | requirement |
 |---|---|---|
 | development, full pipeline | MacBook Air M5, 10 cores, 16 GB, Apple MPS | 16 GB RAM (peak ~6 GB), ~15 GB disk |
-| encoding 600k chunks | MiniLM ~40 min, BGE-small ~61 min (MPS); LSA 37 s (CPU) | GPU/MPS for neural encoders; LSA CPU-only |
-| text-query encoding | MiniLM 6.7 ms / query (MPS) | any CPU; no GPU needed online |
-| serving, recommended | HNSW32+SQ8 on PCA-128: 229 MB, 0.09 ms per kNN, 1 thread | ~0.5 GB RAM, 1 vCPU |
-| serving, memory-bound | OPQ+IVF-PQ: 39 MB, 0.25 ms | <100 MB RAM |
+| encoding 600k chunks | MiniLM ~40 min, BGE-small ~61 min (MPS); LSA 37 s (CPU) | GPU/MPS for neural encoders |
+| fine-tuning (20k pairs, batch 32) | minutes on MPS; 100k pairs / batch 64 hit swap on 16 GB | GPU, or ≥ 32 GB unified memory for larger runs |
+| BM25 index | built in 26 s, 40M postings, 172k terms | CPU, ~0.5 GB RAM |
+| text-query encoding | MiniLM 6.7 ms / query (MPS) | any CPU online |
+| serving, recommended | HNSW32+SQ8 on PCA-128: 229 MB, 0.09 ms per kNN | ~0.5 GB RAM, 1 vCPU |
+| serving, memory-bound | OPQ+IVF-PQ: 39 MB, 0.25 ms | < 100 MB RAM |
 
-Dynamic int8 quantisation of the encoder (PyTorch `qnnpack`) crashes on Apple Silicon, so on
-this hardware we shrank the *vectors* (PCA, SQ8, PQ) rather than the model. int8 query
-encoding is left for an x86 server.
+**Scaling (50k → 600k vectors, 12×):** Flat latency grows linearly (1.0 → 12.9 ms) and would reach
+~200 ms at 10M. HNSW grows only ~2× (0.08 → 0.17 ms; PCA-128 + SQ8: 0.044 → 0.068 ms) with stable
+recall (≈ 0.97–0.98). IVF-PQ recall stays at ≈ 0.68–0.70 at any size, which is the PQ compression
+ceiling and not a scale effect. Projected memory of the recommended index: **3.7 GB at 10M chunks, 37 GB
+at 100M**. Up to ~10M chunks fits one node. Beyond that: IVF-PQ (0.6 GB at 10M) with exact
+re-ranking of the top candidates, or sharded HNSW.
+
+Dynamic int8 quantisation of the encoder (PyTorch `qnnpack`) crashes on Apple Silicon, so on this
+hardware we shrank the *vectors* (PCA, SQ8, PQ) rather than the model.
 
 ## Quickstart
 
@@ -232,6 +284,7 @@ make judge          # interactive 0/1/2 labelling -> judged/qrels.csv (resumable
 make judged-eval    # nDCG/MAP/MRR on the judged set + significance tests
 make significance   # paired tests between SIC-evaluation runs
 make scale          # indexes on 50k / 150k / 300k / 600k chunks
+python scripts/finetune.py --pairs 20000 --batch 32   # optional: self-supervised domain adaptation
 make serve          # http://localhost:8000/docs
 python scripts/backfill_mlflow.py   # load all logged runs into MLflow
 make mlflow-ui      # http://localhost:5000

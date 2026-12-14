@@ -76,11 +76,11 @@ encoders:
   #   quantize: int8
   #   query_only: true
   #   corpus_from: minilm
-  # - name: minilm_ft          # optional: python scripts/finetune.py (contrastive, same-firm pairs)
-  #   iteration: 2
-  #   type: sentence_transformer
-  #   model: data/models/minilm_ft
-  #   max_seq_length: 256
+  - name: minilm_ft
+    iteration: 2
+    type: sentence_transformer
+    model: data/models/minilm_ft
+    max_seq_length: 256
 
 ann:
   encoders: [minilm, minilm_pca128]   # change after iteration 1 if bge_small wins
@@ -158,3 +158,15 @@ scale:
   encoders: [minilm, minilm_pca128]
   indexes: [flat, hnsw32, ivf, ivf_pq, hnsw32_sq8]
   n_queries: 1000
+
+# ---------------- paired tests between SIC-evaluation runs: make significance
+significance:
+  pairs:
+    - [minilm_ft__flat__centroid, minilm__flat__centroid]
+    - [minilm_ft__flat__centroid, minilm_pca128__flat__centroid]
+    - [minilm_pca128__flat__centroid, minilm__flat__centroid]
+    - [minilm_pca64__flat__centroid, minilm__flat__centroid]
+    - [minilm__flat__centroid, lsa256__flat__centroid]
+    - [bge_small__flat__centroid, minilm__flat__centroid]
+    - [minilm__flat__vote, minilm__flat__centroid]
+    - [minilm__flat__chamfer, minilm__flat__centroid]
