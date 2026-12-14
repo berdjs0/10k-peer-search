@@ -1,0 +1,17 @@
+__pycache__/
+*.egg-info/
+.venv/
+.pytest_cache/
+.ruff_cache/
+.DS_Store
+.ipynb_checkpoints/
+
+# pipeline artifacts (GBs) — regenerate with `make all`
+data/
+data_smoke/
+mlruns/
+mlflow.db
+
+# smoke-run report (synthetic data)
+docs/RESULTS_smoke.md
+docs/img/RESULTS_smoke_*

@@ -1,0 +1,37 @@
+# Small synthetic end-to-end run (no downloads, no torch). Used by tests/CI: `make smoke`.
+extends: default.yaml
+paths:
+  data_dir: data_smoke
+data:
+  source: synthetic
+  synthetic: {n_firms: 500, years: [2019, 2020]}
+  exclude_sic: []
+slice:
+  target_chunks: 12000
+chunking:
+  words_per_chunk: 80
+  overlap: 16
+  min_words: 30
+eval:
+  n_queries: 200
+encoders:
+  - {name: lsa64, iteration: 1, type: tfidf_svd, dim: 64, min_df: 2, max_df: 0.9, ngram_range: [1, 1], fit_sample: 20000}
+  - {name: lsa64_pca16, iteration: 2, type: pca, base: lsa64, dim: 16}
+ann:
+  encoders: [lsa64, lsa64_pca16]
+  train_size: 20000
+  latency_queries: 100
+indexes:
+  - {name: flat, iteration: 1, factory: "Flat"}
+  - {name: hnsw32, iteration: 1, factory: "HNSW32", params: {efConstruction: 40, efSearch: 32}, sweep: {efSearch: [8, 64]}}
+  - {name: ivf, iteration: 1, factory: "IVF{nlist},Flat", params: {nprobe: 8}, sweep: {nprobe: [2, 32]}}
+  - {name: sq8, iteration: 2, factory: "SQ8"}
+  - {name: ivf_pq, iteration: 2, factory: "IVF{nlist},PQ{pq_m}", params: {nprobe: 8}}
+  - {name: opq_ivf_pq, iteration: 2, factory: "OPQ{pq_m},IVF{nlist},PQ{pq_m}", params: {nprobe: 8}}
+serve:
+  encoder: lsa64
+  index: hnsw32
+mlflow:
+  enabled: false
+report:
+  output: docs/RESULTS_smoke.md

@@ -1,0 +1,142 @@
+# Full run: EDGAR-CORPUS 10-K Item 1, >= 500k chunks.
+seed: 42
+paths:
+  data_dir: data
+
+data:
+  source: edgar_corpus          # edgar_corpus | local | synthetic
+  years: [2018, 2019, 2020]     # latest years in EDGAR-CORPUS; add 2017 if the slice is < 500k
+  text_column: section_1        # Item 1 "Business"
+  min_item1_words: 200          # drops empty / "incorporated by reference" sections
+  exclude_sic: [6770]           # blank-check shells (SPACs): boilerplate text, no real business
+  sec_user_agent: "Ilya Makarov your_email@example.com"   # SEC requires a real contact
+  sec_rate: 8                   # requests/second (SEC limit is 10)
+  # local_path: data/raw/my_10k_item1/*.parquet          # for source: local (cik, year, text)
+
+chunking:
+  words_per_chunk: 160          # ~210 word-piece tokens, fits MiniLM/BGE 256-token window
+  overlap: 32
+  min_words: 40
+  max_chunks_per_filing: 120    # caps conglomerates' 20k-word sections
+
+slice:
+  target_chunks: 600000         # assignment minimum is 500k objects
+  strata: [year, sic_division]
+
+search:
+  kc: 100                       # neighbours per query chunk
+  max_query_chunks: 16          # a firm query = 16 evenly spaced chunks of its latest filing
+  alpha: 0.5                    # size penalty for `vote`
+
+eval:
+  n_queries: 1000
+  k: 10
+  min_industry_size: 2
+  aggregators: [chamfer, vote, centroid]
+
+embed_block: 50000
+analysis_sample: 50000
+
+encoders:
+  # ---------------- iteration 1: lexical baseline vs. off-the-shelf sentence encoder
+  - name: lsa256
+    iteration: 1
+    type: tfidf_svd
+    dim: 256
+    max_features: 200000
+    fit_sample: 200000
+  - name: minilm
+    iteration: 1
+    type: sentence_transformer
+    model: sentence-transformers/all-MiniLM-L6-v2
+    max_seq_length: 256
+    batch_size: 128
+  # ---------------- iteration 2: stronger model, shrinking via analytics, quantised query encoder
+  - name: bge_small
+    iteration: 2
+    type: sentence_transformer
+    model: BAAI/bge-small-en-v1.5
+    max_seq_length: 256
+    batch_size: 128
+  - name: minilm_pca128
+    iteration: 2
+    type: pca
+    base: minilm
+    dim: 128
+  - name: minilm_pca64
+    iteration: 2
+    type: pca
+    base: minilm
+    dim: 64
+  - name: minilm_int8          # online query encoder on CPU; corpus stays fp32 (encoded offline)
+    iteration: 2
+    type: sentence_transformer
+    model: sentence-transformers/all-MiniLM-L6-v2
+    max_seq_length: 256
+    quantize: int8
+    query_only: true
+    corpus_from: minilm
+  # - name: minilm_ft          # optional: python scripts/finetune.py (contrastive, same-firm pairs)
+  #   iteration: 2
+  #   type: sentence_transformer
+  #   model: data/models/minilm_ft
+  #   max_seq_length: 256
+
+ann:
+  encoders: [minilm, minilm_pca128]   # change after iteration 1 if bge_small wins
+  aggregator: chamfer
+  train_size: 200000
+  latency_queries: 300
+
+indexes:
+  # ---------------- iteration 1
+  - name: flat
+    iteration: 1
+    factory: "Flat"
+  - name: hnsw32
+    iteration: 1
+    factory: "HNSW32"
+    params: {efConstruction: 80, efSearch: 64}
+    sweep: {efSearch: [16, 32, 128, 256]}
+  - name: ivf
+    iteration: 1
+    factory: "IVF{nlist},Flat"
+    params: {nprobe: 16}
+    sweep: {nprobe: [4, 8, 32, 64]}
+  # ---------------- iteration 2: compression
+  - name: sq8
+    iteration: 2
+    factory: "SQ8"
+  - name: ivf_pq
+    iteration: 2
+    factory: "IVF{nlist},PQ{pq_m}"
+    params: {nprobe: 16}
+    sweep: {nprobe: [4, 8, 32, 64]}
+  - name: opq_ivf_pq
+    iteration: 2
+    factory: "OPQ{pq_m},IVF{nlist},PQ{pq_m}"
+    params: {nprobe: 16}
+    sweep: {nprobe: [8, 32, 64]}
+  - name: hnsw32_sq8
+    iteration: 2
+    factory: "HNSW32,SQ8"
+    params: {efConstruction: 80, efSearch: 64}
+    sweep: {efSearch: [32, 128]}
+
+serve:
+  encoder: minilm
+  index: hnsw32
+  # query_encoder: minilm_int8
+
+comovement:
+  encoder: minilm
+  aggregator: chamfer
+  start: "2021-01-01"           # returns AFTER the 2020 filings: out-of-sample check
+  end: "2022-12-31"
+  k: 10
+  random_pool: 800
+
+mlflow:
+  enabled: true
+  tracking_uri: "file:./mlruns"
+  experiment: 10k-peer-search
