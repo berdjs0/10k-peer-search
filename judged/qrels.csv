@@ -1,0 +1,440 @@
+qid,query,cik,name,label,ts
+1,online grocery delivery platform with couriers,1065696,LKQ CORP,0,21:01:44
+1,online grocery delivery platform with couriers,1592379,"Papa Murphy's Holdings, Inc.",0,21:02:02
+1,online grocery delivery platform with couriers,1095315,PFSWEB INC,0,21:02:16
+1,online grocery delivery platform with couriers,1020859,UNITED NATURAL FOODS INC,1,21:02:26
+1,online grocery delivery platform with couriers,1547459,"Natural Grocers by Vitamin Cottage, Inc.",1,21:02:36
+1,online grocery delivery platform with couriers,1517175,"Chefs' Warehouse, Inc.",0,21:02:49
+1,online grocery delivery platform with couriers,823546,"ROCKETFUEL BLOCKCHAIN, INC.",0,21:02:58
+1,online grocery delivery platform with couriers,1701114,"Blue Apron Holdings, Inc.",1,21:03:09
+1,online grocery delivery platform with couriers,1494413,Quantum X Inc.,2,21:03:20
+1,online grocery delivery platform with couriers,1822250,ContextLogic Inc.,0,21:03:29
+1,online grocery delivery platform with couriers,1740797,"AVAI BIO, INC.",1,21:03:43
+1,online grocery delivery platform with couriers,1605780,"LOVE INTERNATIONAL GROUP, INC.",0,21:03:52
+1,online grocery delivery platform with couriers,877422,SpartanNash Co,1,21:04:00
+1,online grocery delivery platform with couriers,1784440,"BioScience Health Innovations, Inc.",0,21:04:08
+1,online grocery delivery platform with couriers,1082923,STAMPS.COM INC,0,21:04:18
+1,online grocery delivery platform with couriers,1681941,iFresh Inc,1,21:04:26
+1,online grocery delivery platform with couriers,1463208,"Transportation & Logistics Systems, Inc.",0,21:18:28
+1,online grocery delivery platform with couriers,78814,PITNEY BOWES INC /DE/,0,21:18:53
+1,online grocery delivery platform with couriers,716006,Yellow Corp,0,21:19:00
+1,online grocery delivery platform with couriers,1653247,Waitr Holdings Inc.,1,21:19:08
+1,online grocery delivery platform with couriers,1543151,"Uber Technologies, Inc",1,21:19:17
+1,online grocery delivery platform with couriers,916365,TRACTOR SUPPLY CO /DE/,0,21:19:24
+1,online grocery delivery platform with couriers,1586452,"LUBOA GROUP, INC.",0,21:19:31
+1,online grocery delivery platform with couriers,1792789,"DoorDash, Inc.",1,21:19:39
+1,online grocery delivery platform with couriers,834365,BIOLIFE SOLUTIONS INC,0,21:19:51
+2,restaurant food delivery marketplace app,1620533,Shake Shack Inc.,0,21:20:09
+2,restaurant food delivery marketplace app,1021270,"BBQ HOLDINGS, INC.",0,21:20:38
+2,restaurant food delivery marketplace app,703351,"BRINKER INTERNATIONAL, INC",0,21:20:46
+2,restaurant food delivery marketplace app,1524931,"CHUY'S HOLDINGS, INC.",0,21:20:54
+2,restaurant food delivery marketplace app,1653247,Waitr Holdings Inc.,2,21:21:10
+2,restaurant food delivery marketplace app,852772,DENNY'S Corp,0,21:21:17
+2,restaurant food delivery marketplace app,30697,Wendy's Co,0,21:21:23
+2,restaurant food delivery marketplace app,1665918,US Foods Holding Corp.,0,21:21:30
+2,restaurant food delivery marketplace app,807882,JACK IN THE BOX INC,0,21:21:36
+2,restaurant food delivery marketplace app,1701756,Sadot Group Inc.,0,21:21:42
+2,restaurant food delivery marketplace app,1058090,CHIPOTLE MEXICAN GRILL INC,0,21:21:49
+2,restaurant food delivery marketplace app,1585583,"Del Taco Restaurants, Inc.",0,21:21:55
+2,restaurant food delivery marketplace app,1740797,"AVAI BIO, INC.",1,21:22:02
+2,restaurant food delivery marketplace app,1606366,"El Pollo Loco Holdings, Inc.",0,21:24:40
+2,restaurant food delivery marketplace app,940944,DARDEN RESTAURANTS INC,0,21:24:47
+2,restaurant food delivery marketplace app,1195734,POTBELLY CORP,0,21:24:53
+2,restaurant food delivery marketplace app,1618755,Restaurant Brands International Limited Partnership,0,21:25:00
+2,restaurant food delivery marketplace app,1289460,"Texas Roadhouse, Inc.",0,21:25:05
+2,restaurant food delivery marketplace app,1723580,"BurgerFi International, Inc.",0,21:25:12
+2,restaurant food delivery marketplace app,1594109,GrubHub Inc.,2,21:25:29
+2,restaurant food delivery marketplace app,1534992,"Fiesta Restaurant Group, Inc.",0,21:27:06
+2,restaurant food delivery marketplace app,1675634,"ShiftPixy, Inc.",0,21:27:13
+2,restaurant food delivery marketplace app,1275158,NOODLES & Co,0,21:27:20
+3,meal kit subscription service delivering ingredients to homes,1258602,NELNET INC,0,21:27:31
+3,meal kit subscription service delivering ingredients to homes,1612188,TEO FOODS INC,0,21:29:03
+3,meal kit subscription service delivering ingredients to homes,1547459,"Natural Grocers by Vitamin Cottage, Inc.",1,21:29:10
+3,meal kit subscription service delivering ingredients to homes,940944,DARDEN RESTAURANTS INC,0,21:29:18
+3,meal kit subscription service delivering ingredients to homes,1617227,"J. Alexander's Holdings, Inc.",0,21:29:24
+3,meal kit subscription service delivering ingredients to homes,1653247,Waitr Holdings Inc.,1,21:29:30
+3,meal kit subscription service delivering ingredients to homes,1701756,Sadot Group Inc.,0,21:29:36
+3,meal kit subscription service delivering ingredients to homes,1265572,KONA GRILL INC,0,21:29:49
+3,meal kit subscription service delivering ingredients to homes,1594109,GrubHub Inc.,1,21:29:56
+3,meal kit subscription service delivering ingredients to homes,1702744,Simply Good Foods Co,0,21:30:03
+3,meal kit subscription service delivering ingredients to homes,703351,"BRINKER INTERNATIONAL, INC",0,21:30:11
+3,meal kit subscription service delivering ingredients to homes,1620533,Shake Shack Inc.,0,21:30:19
+3,meal kit subscription service delivering ingredients to homes,1618673,Performance Food Group Co,0,21:30:25
+3,meal kit subscription service delivering ingredients to homes,1701114,"Blue Apron Holdings, Inc.",2,21:30:34
+3,meal kit subscription service delivering ingredients to homes,1122904,"NETGEAR, INC.",0,21:30:43
+3,meal kit subscription service delivering ingredients to homes,916540,DARLING INGREDIENTS INC.,0,21:30:49
+3,meal kit subscription service delivering ingredients to homes,1575515,"Sprouts Farmers Market, Inc.",1,21:30:56
+3,meal kit subscription service delivering ingredients to homes,802481,PILGRIMS PRIDE CORP,0,21:31:01
+3,meal kit subscription service delivering ingredients to homes,65011,"Hawkeye Acquisition, Inc.",0,21:31:08
+3,meal kit subscription service delivering ingredients to homes,1646972,"Albertsons Companies, Inc.",1,21:31:13
+3,meal kit subscription service delivering ingredients to homes,1665918,US Foods Holding Corp.,0,21:31:19
+3,meal kit subscription service delivering ingredients to homes,69733,"NATHANS FAMOUS, INC.",0,21:33:34
+3,meal kit subscription service delivering ingredients to homes,1275158,NOODLES & Co,0,21:33:46
+3,meal kit subscription service delivering ingredients to homes,1058090,CHIPOTLE MEXICAN GRILL INC,0,21:33:53
+3,meal kit subscription service delivering ingredients to homes,1489588,"Home Bistro, Inc. /NV/",1,21:34:03
+4,ride-hailing and on-demand transportation network,728535,HUNT J B TRANSPORT SERVICES INC,0,21:34:11
+4,ride-hailing and on-demand transportation network,1682745,VERRA MOBILITY Corp,0,21:34:16
+4,ride-hailing and on-demand transportation network,1075531,Booking Holdings Inc.,0,21:34:21
+4,ride-hailing and on-demand transportation network,1498148,Artificial Intelligence Technology Solutions Inc.,0,21:34:27
+4,ride-hailing and on-demand transportation network,1727263,"Frontdoor, Inc.",0,21:39:11
+4,ride-hailing and on-demand transportation network,1563568,"AZIO AI HOLDINGS, INC.",0,21:39:17
+4,ride-hailing and on-demand transportation network,47129,HERTZ CORP,1,21:39:24
+4,ride-hailing and on-demand transportation network,1731289,Nikola Corp,0,21:39:30
+4,ride-hailing and on-demand transportation network,1318605,"Tesla, Inc.",0,21:39:37
+4,ride-hailing and on-demand transportation network,1398805,Beam Global,0,21:39:43
+4,ride-hailing and on-demand transportation network,878927,"OLD DOMINION FREIGHT LINE, INC.",0,21:39:50
+4,ride-hailing and on-demand transportation network,1543151,"Uber Technologies, Inc",2,21:39:56
+4,ride-hailing and on-demand transportation network,1784440,"BioScience Health Innovations, Inc.",1,21:40:05
+4,ride-hailing and on-demand transportation network,1691077,"EVmo, Inc.",1,21:40:10
+4,ride-hailing and on-demand transportation network,26076,CUBIC CORP /DE/,0,21:40:15
+4,ride-hailing and on-demand transportation network,1759509,"Lyft, Inc.",2,21:40:22
+4,ride-hailing and on-demand transportation network,1657853,"HERTZ GLOBAL HOLDINGS, INC",1,21:40:27
+4,ride-hailing and on-demand transportation network,85961,RYDER SYSTEM INC,0,21:40:35
+4,ride-hailing and on-demand transportation network,1220754,ModivCare Inc,1,21:40:43
+4,ride-hailing and on-demand transportation network,1521332,Aptiv PLC,0,21:44:37
+4,ride-hailing and on-demand transportation network,1677703,CONDUENT Inc,0,21:44:44
+4,ride-hailing and on-demand transportation network,1711012,Valor Energy Inc,1,21:44:51
+4,ride-hailing and on-demand transportation network,1467858,General Motors Co,1,21:44:58
+4,ride-hailing and on-demand transportation network,842162,LEAR CORP,0,21:45:05
+4,ride-hailing and on-demand transportation network,1580864,"Vroom, Inc.",0,21:45:11
+4,ride-hailing and on-demand transportation network,1713832,"HC LIQUIDATING, INC.",1,21:45:17
+4,ride-hailing and on-demand transportation network,1086745,"Fabric.AI, Inc.",1,21:45:23
+4,ride-hailing and on-demand transportation network,1751707,OZ VISION INC.,0,21:45:28
+5,cloud-based video conferencing and collaboration software,1585521,"Zoom Communications, Inc.",2,21:45:36
+5,cloud-based video conferencing and collaboration software,1236997,COUNTERPATH CORP,2,21:45:41
+5,cloud-based video conferencing and collaboration software,896841,"AVID TECHNOLOGY, INC.",0,21:45:49
+5,cloud-based video conferencing and collaboration software,1327688,OOMA INC,1,21:45:55
+5,cloud-based video conferencing and collaboration software,918965,"SCANSOURCE, INC.",1,21:46:01
+5,cloud-based video conferencing and collaboration software,1032975,LOGITECH INTERNATIONAL S.A.,1,21:46:06
+5,cloud-based video conferencing and collaboration software,1032975,LOGITECH INTERNATIONAL S.A.,1,21:46:21
+5,cloud-based video conferencing and collaboration software,840715,CLEARONE INC,1,21:46:26
+5,cloud-based video conferencing and collaboration software,1384905,"RingCentral, Inc.",2,21:46:34
+5,cloud-based video conferencing and collaboration software,1040161,"PIXELWORKS, INC",0,21:46:53
+5,cloud-based video conferencing and collaboration software,1420302,"LogMeIn, Inc.",2,21:46:58
+5,cloud-based video conferencing and collaboration software,1313275,BRIGHTCOVE INC,1,21:47:03
+5,cloud-based video conferencing and collaboration software,746210,"TaoWeave, Inc.",2,21:47:10
+5,cloud-based video conferencing and collaboration software,1441769,DIRECTVIEW HOLDINGS INC,1,21:47:16
+5,cloud-based video conferencing and collaboration software,914025,PLANTRONICS INC /CA/,1,21:47:23
+5,cloud-based video conferencing and collaboration software,892482,Qumu Corp,1,21:47:28
+5,cloud-based video conferencing and collaboration software,1029744,SONIC FOUNDRY INC,1,21:47:34
+5,cloud-based video conferencing and collaboration software,1023731,8X8 INC /DE/,2,21:47:46
+6,cybersecurity software protecting enterprise networks and endpoints,1327567,Palo Alto Networks Inc,2,21:47:51
+6,cybersecurity software protecting enterprise networks and endpoints,1262039,"Fortinet, Inc.",2,21:47:56
+6,cybersecurity software protecting enterprise networks and endpoints,1468666,SecureWorks Corp,2,21:48:02
+6,cybersecurity software protecting enterprise networks and endpoints,884650,INFINITE GROUP INC,2,21:48:06
+6,cybersecurity software protecting enterprise networks and endpoints,1459200,"Alarm.com Holdings, Inc.",0,21:48:12
+6,cybersecurity software protecting enterprise networks and endpoints,320121,TELOS CORP,2,21:48:20
+6,cybersecurity software protecting enterprise networks and endpoints,1730168,Broadcom Inc.,1,21:48:25
+6,cybersecurity software protecting enterprise networks and endpoints,842162,LEAR CORP,0,21:48:31
+6,cybersecurity software protecting enterprise networks and endpoints,943535,"WORLD HEALTH ENERGY HOLDINGS, INC.",1,21:48:37
+6,cybersecurity software protecting enterprise networks and endpoints,27996,DELUXE CORP,0,21:48:42
+6,cybersecurity software protecting enterprise networks and endpoints,1669811,"Donnelley Financial Solutions, Inc.",0,21:48:48
+6,cybersecurity software protecting enterprise networks and endpoints,1278021,MARKETAXESS HOLDINGS INC,0,21:48:53
+6,cybersecurity software protecting enterprise networks and endpoints,1421517,"Energy Recovery, Inc.",0,21:48:59
+6,cybersecurity software protecting enterprise networks and endpoints,1560327,"Rapid7, Inc.",2,21:49:04
+6,cybersecurity software protecting enterprise networks and endpoints,849399,Gen Digital Inc.,1,21:49:10
+6,cybersecurity software protecting enterprise networks and endpoints,68505,"Motorola Solutions, Inc.",0,21:49:15
+6,cybersecurity software protecting enterprise networks and endpoints,8177,ATLANTIC AMERICAN CORP,0,21:49:21
+6,cybersecurity software protecting enterprise networks and endpoints,1336920,"Leidos Holdings, Inc.",1,21:49:28
+6,cybersecurity software protecting enterprise networks and endpoints,1783317,McAfee Corp.,2,21:49:34
+6,cybersecurity software protecting enterprise networks and endpoints,1370880,"Mandiant, Inc.",2,21:49:40
+6,cybersecurity software protecting enterprise networks and endpoints,1212458,PROOFPOINT INC,2,21:49:48
+6,cybersecurity software protecting enterprise networks and endpoints,1086222,AKAMAI TECHNOLOGIES INC,1,21:49:56
+6,cybersecurity software protecting enterprise networks and endpoints,1456212,"BlackRidge Technology International, Inc.",2,21:50:01
+6,cybersecurity software protecting enterprise networks and endpoints,1236275,"QXO, Inc.",0,21:50:06
+6,cybersecurity software protecting enterprise networks and endpoints,1660280,"Tenable Holdings, Inc.",2,21:50:21
+6,cybersecurity software protecting enterprise networks and endpoints,1157408,"Stride, Inc.",0,21:50:29
+7,electric vehicle manufacturer,1318605,"Tesla, Inc.",2,23:33:34
+7,electric vehicle manufacturer,1551887,DUESENBERG TECHNOLOGIES INC.,1,23:33:41
+7,electric vehicle manufacturer,315449,UQM TECHNOLOGIES INC,1,23:33:49
+7,electric vehicle manufacturer,1371128,"NewHydrogen, Inc.",1,23:33:57
+7,electric vehicle manufacturer,1707092,Delphi Technologies PLC,1,23:34:06
+7,electric vehicle manufacturer,1563568,"AZIO AI HOLDINGS, INC.",1,23:34:15
+7,electric vehicle manufacturer,1589526,Blue Bird Corp,1,23:34:22
+7,electric vehicle manufacturer,1720990,Fisker Inc./DE,2,23:34:30
+7,electric vehicle manufacturer,904979,SHILOH INDUSTRIES INC,0,23:35:09
+7,electric vehicle manufacturer,1390844,WABCO Holdings Inc.,0,23:35:15
+7,electric vehicle manufacturer,918160,Cleveland-Cliffs Steel Holding Corp,0,23:35:22
+7,electric vehicle manufacturer,842162,LEAR CORP,0,23:35:28
+7,electric vehicle manufacturer,1772720,SPRUCE POWER HOLDING CORP,1,23:35:34
+7,electric vehicle manufacturer,1413909,DSG Global Inc.,1,23:35:42
+7,electric vehicle manufacturer,1429764,Blink Energy Co.,1,23:35:48
+7,electric vehicle manufacturer,1759546,Stark Novus Financial Inc.,2,23:35:56
+7,electric vehicle manufacturer,889331,LITTELFUSE INC /DE,0,23:36:02
+7,electric vehicle manufacturer,867028,"FOMO WORLDWIDE, INC.",1,23:36:08
+7,electric vehicle manufacturer,837852,"IDEANOMICS, INC.",1,23:36:16
+7,electric vehicle manufacturer,1399352,"COOL TECHNOLOGIES, INC.",0,23:36:23
+7,electric vehicle manufacturer,1467858,General Motors Co,1,23:36:40
+7,electric vehicle manufacturer,1316517,"Kandi Technologies Group, Inc.",2,23:36:47
+7,electric vehicle manufacturer,1750153,Canoo Inc.,2,23:36:53
+8,lithium-ion battery cells for electric vehicles and energy storage,1622345,"Polar Power, Inc.",0,23:37:01
+8,lithium-ion battery cells for electric vehicles and energy storage,1371128,"NewHydrogen, Inc.",1,23:37:08
+8,lithium-ion battery cells for electric vehicles and energy storage,319815,MAXWELL TECHNOLOGIES INC,1,23:37:15
+8,lithium-ion battery cells for electric vehicles and energy storage,1419612,"SOLAREDGE TECHNOLOGIES, INC.",1,23:37:21
+8,lithium-ion battery cells for electric vehicles and energy storage,1399352,"COOL TECHNOLOGIES, INC.",0,23:37:28
+8,lithium-ion battery cells for electric vehicles and energy storage,1757932,"Romeo Power, Inc.",2,23:37:35
+8,lithium-ion battery cells for electric vehicles and energy storage,1318605,"Tesla, Inc.",1,23:37:43
+8,lithium-ion battery cells for electric vehicles and energy storage,1772720,SPRUCE POWER HOLDING CORP,0,23:37:51
+8,lithium-ion battery cells for electric vehicles and energy storage,1083743,"Flux Power Holdings, Inc.",2,23:37:59
+8,lithium-ion battery cells for electric vehicles and energy storage,931148,GRAFTECH INTERNATIONAL LTD,0,23:38:06
+8,lithium-ion battery cells for electric vehicles and energy storage,1576873,AMERICAN BATTERY TECHNOLOGY Co,1,23:38:13
+8,lithium-ion battery cells for electric vehicles and energy storage,875657,ULTRALIFE CORP,1,23:38:19
+8,lithium-ion battery cells for electric vehicles and energy storage,1811414,QuantumScape Corp,2,23:38:26
+8,lithium-ion battery cells for electric vehicles and energy storage,1117171,"CBAK Energy Technology, Inc.",2,23:38:33
+8,lithium-ion battery cells for electric vehicles and energy storage,839470,"WESTWATER RESOURCES, INC.",1,23:38:40
+8,lithium-ion battery cells for electric vehicles and energy storage,1563568,"AZIO AI HOLDINGS, INC.",0,23:38:46
+9,residential solar panel installation and leasing,1437476,Green Stream Holdings Inc.,1,23:38:53
+9,residential solar panel installation and leasing,1820721,"Array Technologies, Inc.",0,23:39:01
+9,residential solar panel installation and leasing,1469367,Sunrun Inc.,2,23:39:07
+9,residential solar panel installation and leasing,867773,SUNPOWER CORP,2,23:39:16
+9,residential solar panel installation and leasing,1472468,"XT Energy Group, Inc.",1,23:39:22
+9,residential solar panel installation and leasing,1563922,Greenbacker Renewable Energy Co LLC,1,23:39:29
+9,residential solar panel installation and leasing,1497649,Graphene & Solar Technologies Ltd,0,23:39:41
+9,residential solar panel installation and leasing,1172631,"Sunworks, Inc.",2,23:39:49
+9,residential solar panel installation and leasing,1528356,Genie Energy Ltd.,2,23:40:11
+9,residential solar panel installation and leasing,1318605,"Tesla, Inc.",1,23:40:17
+9,residential solar panel installation and leasing,1652958,"Edgemode, Inc.",1,23:40:24
+9,residential solar panel installation and leasing,1615346,Landmark Infrastructure Partners LP,0,23:40:30
+9,residential solar panel installation and leasing,1274494,"FIRST SOLAR, INC.",0,23:40:39
+9,residential solar panel installation and leasing,1140310,"EnSync, Inc.",1,23:40:46
+9,residential solar panel installation and leasing,1532619,Power REIT,0,23:40:52
+9,residential solar panel installation and leasing,1300938,"ABCO Energy, Inc.",2,23:41:00
+9,residential solar panel installation and leasing,1772695,Sunnova Energy International Inc.,2,23:41:16
+9,residential solar panel installation and leasing,1039466,NovAccess Global Inc.,0,23:41:25
+10,plant-based meat alternatives,1604868,GrowGeneration Corp.,0,23:41:32
+10,plant-based meat alternatives,1741231,"Tattooed Chef, Inc.",1,23:41:42
+10,plant-based meat alternatives,1441693,"Pro Farm Group, Inc.",0,23:41:48
+10,plant-based meat alternatives,1469443,"Arcadia Biosciences, Inc.",0,23:41:55
+10,plant-based meat alternatives,1012100,SEALED AIR CORP/DE,0,23:42:02
+10,plant-based meat alternatives,916540,DARLING INGREDIENTS INC.,0,23:42:11
+10,plant-based meat alternatives,802481,PILGRIMS PRIDE CORP,0,23:42:20
+10,plant-based meat alternatives,1121702,"YIELD10 BIOSCIENCE, INC.",0,23:44:21
+10,plant-based meat alternatives,1527508,Pactiv Evergreen Inc.,0,23:44:26
+10,plant-based meat alternatives,1563463,"NUTRALIFE BIOSCIENCES, INC",0,23:44:34
+10,plant-based meat alternatives,1655210,"BEYOND MEAT, INC.",2,23:44:40
+10,plant-based meat alternatives,910406,HAIN CELESTIAL GROUP INC,1,23:44:47
+10,plant-based meat alternatives,1063537,RiceBran Technologies,0,23:44:53
+10,plant-based meat alternatives,1723580,"BurgerFi International, Inc.",0,23:44:59
+10,plant-based meat alternatives,48465,HORMEL FOODS CORP /DE/,0,23:45:06
+10,plant-based meat alternatives,1701756,Sadot Group Inc.,0,23:45:20
+10,plant-based meat alternatives,768408,CYANOTECH CORP,0,23:45:26
+10,plant-based meat alternatives,312257,INNOVATIVE FOOD HOLDINGS INC,0,23:45:32
+10,plant-based meat alternatives,1547459,"Natural Grocers by Vitamin Cottage, Inc.",0,23:45:39
+10,plant-based meat alternatives,1681941,iFresh Inc,0,23:45:46
+10,plant-based meat alternatives,1488419,"Sino Agro Food, Inc.",0,23:45:55
+10,plant-based meat alternatives,1575515,"Sprouts Farmers Market, Inc.",0,23:46:01
+10,plant-based meat alternatives,100493,"TYSON FOODS, INC.",0,23:46:09
+10,plant-based meat alternatives,1620533,Shake Shack Inc.,0,23:46:15
+10,plant-based meat alternatives,1195734,POTBELLY CORP,0,23:46:23
+10,plant-based meat alternatives,1058090,CHIPOTLE MEXICAN GRILL INC,0,23:46:30
+10,plant-based meat alternatives,1650505,"AIFARM, LTD.",0,23:46:36
+10,plant-based meat alternatives,812128,SANDERSON FARMS INC,0,23:46:48
+11,gene therapy for rare genetic diseases,1515673,Ultragenyx Pharmaceutical Inc.,2,23:46:55
+11,gene therapy for rare genetic diseases,1748907,Orchard Therapeutics plc,2,23:47:01
+11,gene therapy for rare genetic diseases,1707502,Solid Biosciences Inc.,2,23:47:06
+11,gene therapy for rare genetic diseases,1661998,Q32 Bio Inc.,2,23:47:13
+11,gene therapy for rare genetic diseases,1714798,Prevail Therapeutics Inc.,2,23:47:20
+11,gene therapy for rare genetic diseases,1650648,"4D Molecular Therapeutics, Inc.",2,23:47:27
+11,gene therapy for rare genetic diseases,1681087,"Tectonic Therapeutic, Inc.",2,23:47:34
+11,gene therapy for rare genetic diseases,1631574,"Wave Life Sciences, Inc.",1,23:47:56
+11,gene therapy for rare genetic diseases,1806310,"Taysha Gene Therapies, Inc.",2,23:48:04
+11,gene therapy for rare genetic diseases,1745999,Beam Therapeutics Inc.,2,23:48:13
+11,gene therapy for rare genetic diseases,1623526,"Stoke Therapeutics, Inc.",1,23:48:20
+11,gene therapy for rare genetic diseases,1501756,"Adverum Biotechnologies, Inc.",2,23:48:28
+11,gene therapy for rare genetic diseases,1293971,"bluebird bio, Inc.",2,23:48:36
+11,gene therapy for rare genetic diseases,1693415,"Translate Bio, Inc.",1,23:48:43
+11,gene therapy for rare genetic diseases,1281895,"ROCKET PHARMACEUTICALS, INC.",2,23:49:02
+11,gene therapy for rare genetic diseases,1818794,"Dyne Therapeutics, Inc.",1,23:49:07
+11,gene therapy for rare genetic diseases,1664106,"LogicBio Therapeutics, Inc.",2,23:49:13
+11,gene therapy for rare genetic diseases,1733294,Generation Bio Co.,2,23:49:19
+11,gene therapy for rare genetic diseases,1273636,APPLIED GENETIC TECHNOLOGIES CORP,2,23:49:29
+11,gene therapy for rare genetic diseases,1357874,PRECISION BIOSCIENCES INC,1,23:49:35
+11,gene therapy for rare genetic diseases,1787297,"Remix Therapeutics, Inc.",2,23:49:41
+11,gene therapy for rare genetic diseases,1453687,"Cartesian Therapeutics, Inc.",1,23:49:46
+11,gene therapy for rare genetic diseases,1590877,REGENXBIO Inc.,2,23:49:52
+12,telehealth platform connecting patients with doctors virtually,1097149,ALIGN TECHNOLOGY INC,0,23:49:59
+12,telehealth platform connecting patients with doctors virtually,1564406,"Oak Street Health, Inc.",0,23:50:08
+12,telehealth platform connecting patients with doctors virtually,1550020,eWELLNESS HEALTHCARE Corp,2,23:50:15
+12,telehealth platform connecting patients with doctors virtually,1601280,"MediXall Group, Inc.",1,23:50:21
+12,telehealth platform connecting patients with doctors virtually,1129260,"VOCERA COMMUNICATIONS, INC.",0,23:50:29
+12,telehealth platform connecting patients with doctors virtually,948320,"LifeMD, Inc.",2,23:50:35
+12,telehealth platform connecting patients with doctors virtually,1138978,"Novo Integrated Sciences, Inc.",1,23:50:42
+12,telehealth platform connecting patients with doctors virtually,1382574,"Scienture Holdings, Inc.",1,23:50:49
+12,telehealth platform connecting patients with doctors virtually,1393584,American Well Corp,2,23:50:55
+12,telehealth platform connecting patients with doctors virtually,1721947,Jamf Holding Corp.,0,23:51:02
+12,telehealth platform connecting patients with doctors virtually,802257,"Mitesco, Inc.",1,23:51:09
+12,telehealth platform connecting patients with doctors virtually,1477449,"Teladoc Health, Inc.",2,23:51:16
+12,telehealth platform connecting patients with doctors virtually,1804176,"Butterfly Network, Inc.",0,23:51:30
+12,telehealth platform connecting patients with doctors virtually,874866,CORVEL CORP,0,23:51:37
+12,telehealth platform connecting patients with doctors virtually,1809519,"GoodRx Holdings, Inc.",1,23:51:43
+12,telehealth platform connecting patients with doctors virtually,893949,"Pediatrix Medical Group, Inc.",1,23:51:50
+12,telehealth platform connecting patients with doctors virtually,708818,"NEXTGEN HEALTHCARE, INC.",1,23:51:58
+12,telehealth platform connecting patients with doctors virtually,1404123,1Life Healthcare Inc,1,23:52:05
+12,telehealth platform connecting patients with doctors virtually,1680139,HealthLynked Corp,1,23:52:11
+12,telehealth platform connecting patients with doctors virtually,1516079,"US-China Biomedical Technology, Inc.",0,23:52:18
+12,telehealth platform connecting patients with doctors virtually,1769804,"Augmedix, Inc.",0,23:52:25
+13,contract research organization running clinical trials for pharmaceutical companies,1513818,"Aravive, Inc.",0,23:52:32
+13,contract research organization running clinical trials for pharmaceutical companies,1668397,"Medpace Holdings, Inc.",2,23:52:39
+13,contract research organization running clinical trials for pharmaceutical companies,1534525,"Xenetic Biosciences, Inc.",0,23:52:47
+13,contract research organization running clinical trials for pharmaceutical companies,1662382,BRAIN SCIENTIFIC INC.,0,23:52:55
+13,contract research organization running clinical trials for pharmaceutical companies,1622057,Nascent Biotech Inc.,0,23:53:01
+13,contract research organization running clinical trials for pharmaceutical companies,1460602,Orgenesis Inc.,0,23:53:08
+13,contract research organization running clinical trials for pharmaceutical companies,1697805,"XYNOMIC PHARMACEUTICALS HOLDINGS, INC.",0,23:53:14
+13,contract research organization running clinical trials for pharmaceutical companies,1793294,"PPD, Inc.",2,23:53:21
+13,contract research organization running clinical trials for pharmaceutical companies,1638287,MetaVia Inc.,0,23:53:30
+13,contract research organization running clinical trials for pharmaceutical companies,1596062,Q BioMed Inc.,0,23:53:38
+13,contract research organization running clinical trials for pharmaceutical companies,1745999,Beam Therapeutics Inc.,0,23:53:45
+13,contract research organization running clinical trials for pharmaceutical companies,1228627,"Opus Genetics, Inc.",0,23:53:52
+13,contract research organization running clinical trials for pharmaceutical companies,1613859,"PRA Health Sciences, Inc.",2,23:53:58
+13,contract research organization running clinical trials for pharmaceutical companies,1808158,Repare Therapeutics Inc.,0,23:54:04
+13,contract research organization running clinical trials for pharmaceutical companies,1034842,RIGEL PHARMACEUTICALS INC,0,23:54:10
+13,contract research organization running clinical trials for pharmaceutical companies,1421204,"Rebus Holdings, Inc.",0,23:54:17
+13,contract research organization running clinical trials for pharmaceutical companies,1398733,"Aquestive Therapeutics, Inc.",0,23:54:26
+13,contract research organization running clinical trials for pharmaceutical companies,1515740,PREMIER BIOMEDICAL INC,0,23:54:45
+13,contract research organization running clinical trials for pharmaceutical companies,1090872,"AGILENT TECHNOLOGIES, INC.",0,23:54:51
+13,contract research organization running clinical trials for pharmaceutical companies,72444,"Vaxart, Inc.",0,23:54:59
+13,contract research organization running clinical trials for pharmaceutical companies,720154,"Inotiv, Inc.",1,23:55:05
+13,contract research organization running clinical trials for pharmaceutical companies,1077183,NEOGENOMICS INC,1,23:55:11
+13,contract research organization running clinical trials for pharmaceutical companies,836564,Mosaic ImmunoEngineering Inc.,0,23:55:18
+13,contract research organization running clinical trials for pharmaceutical companies,1372514,KIORA PHARMACEUTICALS INC,0,23:55:24
+13,contract research organization running clinical trials for pharmaceutical companies,1100397,"Ayala Pharmaceuticals, Inc.",0,23:55:34
+13,contract research organization running clinical trials for pharmaceutical companies,1566044,"Yarrow Bioscience, Inc.",0,23:55:43
+13,contract research organization running clinical trials for pharmaceutical companies,316253,ENZO BIOCHEM INC,0,23:55:50
+13,contract research organization running clinical trials for pharmaceutical companies,1322505,"ALBIREO PHARMA, INC.",0,23:55:57
+13,contract research organization running clinical trials for pharmaceutical companies,875320,VERTEX PHARMACEUTICALS INC / MA,0,23:56:03
+13,contract research organization running clinical trials for pharmaceutical companies,1610950,"Syneos Health, Inc.",2,23:56:10
+14,bitcoin mining operations,773717,"American Clean Resources Group, Inc.",0,23:56:17
+14,bitcoin mining operations,74925,ORIGINAL SIXTEEN TO ONE MINE INC /CA/,0,23:56:22
+14,bitcoin mining operations,1520118,"MedWellAI, Inc.",1,23:56:28
+14,bitcoin mining operations,1507605,"MARA Holdings, Inc.",2,23:56:34
+14,bitcoin mining operations,1050446,Strategy Inc,0,23:56:41
+14,bitcoin mining operations,1001601,"MGT CAPITAL INVESTMENTS, INC.",2,23:56:47
+14,bitcoin mining operations,1575659,"Rapid Therapeutic Science Laboratories, Inc.",1,23:56:54
+14,bitcoin mining operations,1730869,"Everything Blockchain, Inc.",0,23:56:59
+14,bitcoin mining operations,1001838,SOUTHERN COPPER CORP/,0,23:57:05
+14,bitcoin mining operations,748268,"Red Cat Holdings, Inc.",1,23:57:12
+14,bitcoin mining operations,1167419,"Riot Platforms, Inc.",2,23:57:18
+14,bitcoin mining operations,1556801,"My City Builders, Inc.",0,23:57:24
+14,bitcoin mining operations,64463,"Soluna Holdings, Inc",1,23:57:30
+14,bitcoin mining operations,1037676,"ARCH RESOURCES, INC.",0,23:57:36
+14,bitcoin mining operations,1084370,"Blockchain Industries, Inc.",0,23:57:43
+14,bitcoin mining operations,1436229,BTCS Inc.,1,23:57:49
+15,semiconductor chips for data centers and artificial intelligence,1493594,"MACOM Technology Solutions Holdings, Inc.",1,23:57:56
+15,semiconductor chips for data centers and artificial intelligence,1280263,AMBARELLA INC,1,23:58:02
+15,semiconductor chips for data centers and artificial intelligence,1173489,CEVA INC,1,23:58:18
+15,semiconductor chips for data centers and artificial intelligence,720500,AMTECH SYSTEMS INC,0,23:58:39
+15,semiconductor chips for data centers and artificial intelligence,1393052,VEEVA SYSTEMS INC,0,23:58:44
+15,semiconductor chips for data centers and artificial intelligence,1126741,GSI TECHNOLOGY INC,1,23:58:50
+15,semiconductor chips for data centers and artificial intelligence,1058057,MARVELL TECHNOLOGY GROUP LTD,2,23:58:57
+15,semiconductor chips for data centers and artificial intelligence,855658,LATTICE SEMICONDUCTOR CORP,1,23:59:03
+15,semiconductor chips for data centers and artificial intelligence,743988,XILINX INC,2,23:59:08
+15,semiconductor chips for data centers and artificial intelligence,1316016,AQUANTIA CORP,2,23:59:17
+15,semiconductor chips for data centers and artificial intelligence,319201,KLA CORP,0,23:59:24
+15,semiconductor chips for data centers and artificial intelligence,1047127,"AMKOR TECHNOLOGY, INC.",0,23:59:29
+15,semiconductor chips for data centers and artificial intelligence,1413447,NXP Semiconductors N.V.,1,23:59:35
+15,semiconductor chips for data centers and artificial intelligence,1166388,VERINT SYSTEMS INC,0,23:59:41
+15,semiconductor chips for data centers and artificial intelligence,1101302,ENTEGRIS INC,0,23:59:50
+15,semiconductor chips for data centers and artificial intelligence,723125,MICRON TECHNOLOGY INC,2,23:59:56
+15,semiconductor chips for data centers and artificial intelligence,1275014,"Ultra Clean Holdings, Inc.",0,00:00:02
+15,semiconductor chips for data centers and artificial intelligence,1120914,PDF SOLUTIONS INC,0,00:00:10
+15,semiconductor chips for data centers and artificial intelligence,1356104,"Mellanox Technologies, Ltd.",2,00:00:15
+15,semiconductor chips for data centers and artificial intelligence,849399,Gen Digital Inc.,0,00:00:22
+15,semiconductor chips for data centers and artificial intelligence,890394,Peraso Inc.,2,00:00:28
+15,semiconductor chips for data centers and artificial intelligence,813672,CADENCE DESIGN SYSTEMS INC,0,00:00:34
+15,semiconductor chips for data centers and artificial intelligence,1160958,INPHI Corp,2,00:00:40
+15,semiconductor chips for data centers and artificial intelligence,1651235,"Acacia Communications, Inc.",1,00:00:47
+15,semiconductor chips for data centers and artificial intelligence,1102934,"CMC Materials, Inc.",0,00:00:53
+16,online marketplace for handmade and vintage goods,354950,"HOME DEPOT, INC.",0,00:00:59
+16,online marketplace for handmade and vintage goods,1037038,RALPH LAUREN CORP,0,00:01:10
+16,online marketplace for handmade and vintage goods,1370637,ETSY INC,2,00:01:17
+16,online marketplace for handmade and vintage goods,1825480,"Poshmark, Inc.",2,00:01:24
+16,online marketplace for handmade and vintage goods,1507079,"Floor & Decor Holdings, Inc.",0,00:01:37
+16,online marketplace for handmade and vintage goods,1579214,"Emerald Holding, Inc.",0,00:01:43
+16,online marketplace for handmade and vintage goods,216085,HAVERTY FURNITURE COMPANIES INC,0,00:01:48
+16,online marketplace for handmade and vintage goods,1235468,LIQUIDITY SERVICES INC,1,00:01:54
+16,online marketplace for handmade and vintage goods,1099590,MERCADOLIBRE INC,1,00:02:00
+16,online marketplace for handmade and vintage goods,1701758,Lovesac Co,0,00:02:06
+16,online marketplace for handmade and vintage goods,1616707,Wayfair Inc.,0,00:02:14
+16,online marketplace for handmade and vintage goods,1738758,"Cheer Holding, Inc.",0,00:02:39
+16,online marketplace for handmade and vintage goods,1655971,"Glacier Worldwide, Inc.",1,00:02:45
+16,online marketplace for handmade and vintage goods,1378950,"CarParts.com, Inc.",0,00:02:51
+16,online marketplace for handmade and vintage goods,1011570,KNOLL INC,0,00:02:58
+16,online marketplace for handmade and vintage goods,1586452,"LUBOA GROUP, INC.",0,00:03:05
+16,online marketplace for handmade and vintage goods,1409970,"Happen, Inc.",0,00:03:11
+16,online marketplace for handmade and vintage goods,20629,CSS INDUSTRIES INC,0,00:03:19
+16,online marketplace for handmade and vintage goods,1045742,LIVE VENTURES Inc,0,00:03:25
+16,online marketplace for handmade and vintage goods,878726,TUESDAY MORNING CORP/DE,0,00:03:32
+16,online marketplace for handmade and vintage goods,1605780,"LOVE INTERNATIONAL GROUP, INC.",0,00:03:40
+16,online marketplace for handmade and vintage goods,109198,TJX COMPANIES INC /DE/,0,00:03:45
+16,online marketplace for handmade and vintage goods,1530425,"Artisan Consumer Goods, Inc.",1,00:04:01
+16,online marketplace for handmade and vintage goods,1130713,"NEIGHBORHOOD INTELLIGENCE, INC.",0,00:04:13
+16,online marketplace for handmade and vintage goods,1810140,Polished.com Inc.,0,00:04:23
+16,online marketplace for handmade and vintage goods,1573221,"TheRealReal, Inc.",2,00:04:29
+17,operator of casinos and resort hotels in Las Vegas,891482,FULL HOUSE RESORTS INC,1,00:04:36
+17,operator of casinos and resort hotels in Las Vegas,1653653,"Red Rock Resorts, Inc.",2,00:04:53
+17,operator of casinos and resort hotels in Las Vegas,1071255,NEW ROYAL HOLDCO I INC.,2,00:05:04
+17,operator of casinos and resort hotels in Las Vegas,1090396,TABLE TRAC INC,1,00:05:24
+17,operator of casinos and resort hotels in Las Vegas,1590895,"Caesars Entertainment, Inc.",2,00:05:30
+17,operator of casinos and resort hotels in Las Vegas,1300514,LAS VEGAS SANDS CORP,2,00:05:38
+17,operator of casinos and resort hotels in Las Vegas,1468174,Hyatt Hotels Corp,1,00:05:45
+17,operator of casinos and resort hotels in Las Vegas,921738,"PENN Entertainment, Inc.",1,00:05:52
+17,operator of casinos and resort hotels in Las Vegas,1174922,WYNN RESORTS LTD,2,00:05:59
+17,operator of casinos and resort hotels in Las Vegas,77543,TUTOR PERINI CORP,0,00:06:09
+17,operator of casinos and resort hotels in Las Vegas,907242,MONARCH CASINO & RESORT INC,1,00:06:16
+17,operator of casinos and resort hotels in Las Vegas,1005276,MOHEGAN TRIBAL GAMING AUTHORITY,1,00:06:22
+17,operator of casinos and resort hotels in Las Vegas,906553,BOYD GAMING CORP,2,00:06:31
+17,operator of casinos and resort hotels in Las Vegas,911147,CENTURY CASINOS INC /CO/,1,00:06:38
+17,operator of casinos and resort hotels in Las Vegas,789570,MGM Resorts International,2,00:06:44
+17,operator of casinos and resort hotels in Las Vegas,858339,"CAESARS HOLDINGS, INC.",2,00:06:50
+18,offshore oil and gas drilling contractor,1527709,"Mid-Con Energy Partners, LP",0,00:06:57
+18,offshore oil and gas drilling contractor,1763925,CoJax Oil & Gas Corp,0,00:07:02
+18,offshore oil and gas drilling contractor,46765,"Helmerich & Payne, Inc.",1,00:07:09
+18,offshore oil and gas drilling contractor,1458891,Noble Corp,2,00:07:22
+18,offshore oil and gas drilling contractor,1451505,Transocean Ltd.,2,00:07:29
+18,offshore oil and gas drilling contractor,73756,OCEANEERING INTERNATIONAL INC,1,00:07:34
+18,offshore oil and gas drilling contractor,1435387,Discovery Oil & Gas Inc.,0,00:07:41
+18,offshore oil and gas drilling contractor,889900,PATTERSON UTI ENERGY INC,1,00:07:49
+18,offshore oil and gas drilling contractor,1521847,Amplify Energy Holdings LLC,0,00:07:55
+18,offshore oil and gas drilling contractor,1110607,"Koil Energy Solutions, Inc.",1,00:08:04
+18,offshore oil and gas drilling contractor,1517342,PACIFIC DRILLING S.A.,2,00:08:09
+18,offshore oil and gas drilling contractor,1509991,Kosmos Energy Ltd.,0,00:08:16
+18,offshore oil and gas drilling contractor,1169055,Noble Finance Co,2,00:08:22
+18,offshore oil and gas drilling contractor,1121484,"OIL STATES INTERNATIONAL, INC",1,00:08:28
+18,offshore oil and gas drilling contractor,98222,TIDEWATER INC,1,00:08:34
+18,offshore oil and gas drilling contractor,314808,Valaris Ltd,2,00:08:40
+18,offshore oil and gas drilling contractor,866829,"HORNBECK OFFSHORE SERVICES, INC.",1,00:08:49
+18,offshore oil and gas drilling contractor,1600422,"Superior Drilling Products, Inc.",0,00:09:07
+18,offshore oil and gas drilling contractor,1465872,VANTAGE DRILLING INTERNATIONAL,2,00:09:13
+19,craft beer brewery,949870,BOSTON BEER CO INC,2,00:09:19
+19,craft beer brewery,16918,"CONSTELLATION BRANDS, INC.",1,00:09:26
+19,craft beer brewery,1140215,"REED'S, INC.",0,00:09:33
+19,craft beer brewery,24545,MOLSON COORS BEVERAGE CO,1,00:09:40
+19,craft beer brewery,1534708,"Beeline Holdings, Inc.",1,00:09:49
+19,craft beer brewery,1013488,BJs RESTAURANTS INC,1,00:09:55
+19,craft beer brewery,1017655,PAID INC,1,00:10:07
+19,craft beer brewery,1394156,"Diversified Restaurant Holdings, Inc.",0,00:10:13
+19,craft beer brewery,892222,"CRAFT BREW ALLIANCE, INC.",2,00:10:18
+19,craft beer brewery,1653876,MOMENTOUS HOLDINGS CORP.,1,00:10:25
+19,craft beer brewery,1620533,Shake Shack Inc.,0,00:10:31
+19,craft beer brewery,1641751,BrewBilt Manufacturing Inc.,1,00:10:36
+19,craft beer brewery,14693,BROWN FORMAN CORP,0,00:10:42
+19,craft beer brewery,1311538,Castle Brands Inc,0,00:10:48
+19,craft beer brewery,1021270,"BBQ HOLDINGS, INC.",1,00:10:54
+20,pet food and pet supplies retailer,1592706,"SB/RH Holdings, LLC",1,00:11:00
+20,pet food and pet supplies retailer,109177,"Spectrum Brands Holdings, Inc.",1,00:11:04
+20,pet food and pet supplies retailer,48465,HORMEL FOODS CORP /DE/,0,00:11:13
+20,pet food and pet supplies retailer,802481,PILGRIMS PRIDE CORP,0,00:11:22
+20,pet food and pet supplies retailer,1611647,"Freshpet, Inc.",1,00:11:28
+20,pet food and pet supplies retailer,916365,TRACTOR SUPPLY CO /DE/,1,00:11:33
+20,pet food and pet supplies retailer,1471727,SRX Global Inc.,1,00:11:40
+20,pet food and pet supplies retailer,1067294,"CRACKER BARREL OLD COUNTRY STORE, INC",0,00:11:47
+20,pet food and pet supplies retailer,887733,CENTRAL GARDEN & PET CO,1,00:11:53
+20,pet food and pet supplies retailer,14177,BRIDGFORD FOODS CORP,0,00:11:59
+20,pet food and pet supplies retailer,1040130,PETMED EXPRESS INC,2,00:12:05
+20,pet food and pet supplies retailer,21665,COLGATE PALMOLIVE CO,1,00:12:11
+20,pet food and pet supplies retailer,1668673,"PetIQ, Inc.",1,00:12:16
+20,pet food and pet supplies retailer,878726,TUESDAY MORNING CORP/DE,0,00:12:22
+20,pet food and pet supplies retailer,91419,J M SMUCKER Co,1,00:12:27
+20,pet food and pet supplies retailer,1766502,"Chewy, Inc.",2,00:12:33
+20,pet food and pet supplies retailer,877422,SpartanNash Co,0,00:12:39
+20,pet food and pet supplies retailer,29534,DOLLAR GENERAL CORP,0,00:12:49

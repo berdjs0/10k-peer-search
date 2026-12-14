@@ -8,7 +8,8 @@ import os
 
 from peersearch.config import load_config
 
-STAGES = ["prepare", "embed", "analyze", "eval-encoders", "eval-indexes", "comovement", "report", "serve", "all"]
+STAGES = ["prepare", "embed", "analyze", "eval-encoders", "eval-indexes", "comovement", "report", "serve", "all",
+          "judged-run", "judge", "judged-eval", "scale", "significance"]
 
 
 def main(argv=None):
@@ -39,6 +40,14 @@ def main(argv=None):
         pl.evaluate_indexes(cfg, a.iteration, only, a.force)
     if a.stage == "comovement":
         pl.comovement_stage(cfg)
+    if a.stage in ("judged-run", "judge", "judged-eval"):
+        from peersearch import judged
+
+        {"judged-run": judged.judged_run, "judge": judged.judge, "judged-eval": judged.judged_eval}[a.stage](cfg)
+    if a.stage in ("scale", "significance"):
+        from peersearch import scale
+
+        (scale.scale_stage if a.stage == "scale" else scale.significance_stage)(cfg)
     if a.stage in ("report", "all"):
         from peersearch.report import build_report
 

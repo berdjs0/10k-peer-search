@@ -128,5 +128,68 @@ def build_report(cfg: dict, out_md: str | None = None):
         hw = next(iter(metas.values())).get("hardware", {})
         parts.append("\n## 6. Hardware\n")
         parts.append("".join(f"- {k}: {v}\n" for k, v in hw.items()))
+    parts += _extra_sections(P, img, stem)
     out.write_text("\n".join(parts))
     return out
+
+
+def scale_plot(sc: pd.DataFrame, out: Path):
+    import matplotlib
+
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+
+    fig, axes = plt.subplots(1, 2, figsize=(10, 4))
+    names = sorted(sc["param.index"].unique())
+    colors = dict(zip(names, plt.get_cmap("tab10").colors))
+    encs = sorted(sc["param.encoder"].unique())
+    styles = dict(zip(encs, ["-", "--", ":", "-."] * 3))
+    for (enc, name), g in sc.groupby(["param.encoder", "param.index"]):
+        g = g.sort_values("param.n_vectors")
+        for ax, col in zip(axes, ["latency_p50_ms", "index_size_mb"]):
+            ax.plot(g["param.n_vectors"], g[col], ls=styles[enc], marker="o", ms=3, color=colors[name],
+                    label=f"{enc} / {name}")
+    for ax, t in zip(axes, ["single-query latency p50, ms", "index size, MB"]):
+        ax.set_xscale("log")
+        ax.set_yscale("log")
+        ax.set_xlabel("number of chunk vectors")
+        ax.set_title(t, fontsize=10)
+        ax.grid(alpha=0.3)
+    axes[1].legend(fontsize=6, ncol=2)
+    fig.tight_layout()
+    fig.savefig(out, dpi=130)
+    plt.close(fig)
+
+
+def _extra_sections(P: Paths, img: Path, stem: str) -> list[str]:
+    parts = []
+    jd = _read(P, "judged")
+    if not jd.empty:
+        parts.append("\n## 7. Human-judged set (20 free-text queries, graded 0-2, pooled top-10)\n")
+        order = ["bm25", "dense_chunks", "dense_centroid", "hybrid_convex", "hybrid_rrf", "final"]
+        jd["_o"] = jd["param.system"].map({s_: i for i, s_ in enumerate(order)})
+        parts.append(_md(jd.sort_values("_o"), ["param.system", "ndcg@10", "map@10", "mrr@10", "p@10", "judged@10"]))
+    for table, title in [("judged_tests", "Paired significance tests on the judged set (per-query nDCG@10)"),
+                         ("sic_tests", "Paired significance tests on the SIC evaluation (1000 query firms)")]:
+        t = _read(P, table)
+        if not t.empty:
+            parts.append(f"\n### {title}\n")
+            parts.append("_Two-sided paired sign-flip permutation test (10k permutations) and Wilcoxon signed-rank; "
+                         "95% bootstrap CI of the mean difference a - b._\n")
+            parts.append(_md(t, ["run", "mean_a", "mean_b", "diff", "ci95_lo", "ci95_hi", "p_permutation",
+                                 "p_wilcoxon", "wins", "losses", "ties"], floatfmt=4))
+    sc = _read(P, "scale")
+    if not sc.empty:
+        parts.append("\n## 9. Scaling (random subsets of the corpus)\n")
+        parts.append(_md(sc.sort_values(["param.encoder", "param.index", "param.n_vectors"]),
+                         ["param.encoder", "param.index", "param.n_vectors", "recall@10", "latency_p50_ms",
+                          "latency_p95_ms", "index_size_mb", "bytes_per_vector", "build_s"]))
+        last = sc.sort_values("param.n_vectors").groupby(["param.encoder", "param.index"]).tail(1).copy()
+        for n, lab in [(10_000_000, "10M"), (100_000_000, "100M")]:
+            last[f"RAM @ {lab} chunks, GB"] = last["bytes_per_vector"] * n / 2**30
+        parts.append("\n**Projected index memory** (bytes/vector measured at the largest size, linear in N):\n")
+        parts.append(_md(last, ["param.encoder", "param.index", "bytes_per_vector", "RAM @ 10M chunks, GB",
+                                "RAM @ 100M chunks, GB"], floatfmt=1))
+        scale_plot(sc, img / f"{stem}_scale.png")
+        parts.append(f"\n![scale](img/{stem}_scale.png)\n")
+    return parts

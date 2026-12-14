@@ -110,6 +110,15 @@ exactly what text search should improve on, so we add an **independent market ch
 weekly stock-return correlation of found peers in 2021–2022 (after the filings) vs. random
 same-SIC-3 firms vs. random firms.
 
+**Human-judged set (graded 0–2).** In addition to the automatic SIC labels, there are
+[20 free-text queries](judged/queries.txt) such as *"online grocery delivery platform with couriers"*.
+For each query the top-10 firms of every system are pooled and judged blind with the labels
+0 / 1 / 2 by a [written rule](judged/judging_rule.md); the labels are in [judged/qrels.csv](judged/qrels.csv).
+On this set we compare BM25 (baseline, implemented by hand), dense retrieval, the dense centroid,
+two fusions (RRF and convex combination) and the final system on the production ANN index,
+with nDCG@10, MAP@10, MRR@10 and P@10 computed by hand, plus paired significance tests
+(sign-flip permutation test, Wilcoxon, bootstrap CI).
+
 **Metrics.**
 - search quality: nDCG@10 (exponential gains, corpus-wide ideal), P@10 at SIC-3/SIC-4, MRR, Hit@10, plus a random baseline
 - ANN quality: recall@10 / recall@100 vs exact search on the same query chunks, peer-list overlap with exact
@@ -218,6 +227,11 @@ make iter1          # LSA, MiniLM; Flat/HNSW/IVF
 make iter2          # BGE, PCA, int8; SQ8/IVF-PQ/OPQ
 make report         # -> docs/RESULTS.md
 make comovement     # optional market validation (yfinance)
+make judged-run     # BM25 / dense / hybrids on judged/queries.txt -> blind pool judged/pool.csv
+make judge          # interactive 0/1/2 labelling -> judged/qrels.csv (resumable; run without tee)
+make judged-eval    # nDCG/MAP/MRR on the judged set + significance tests
+make significance   # paired tests between SIC-evaluation runs
+make scale          # indexes on 50k / 150k / 300k / 600k chunks
 make serve          # http://localhost:8000/docs
 python scripts/backfill_mlflow.py   # load all logged runs into MLflow
 make mlflow-ui      # http://localhost:5000

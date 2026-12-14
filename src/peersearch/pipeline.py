@@ -344,7 +344,7 @@ def comovement_stage(cfg: dict):
     need = (set(q) | {p for lst in by_q for p in lst[: 3 * k]} | set(np.nonzero(sic3.isin(q_sic3).values)[0])
             | set(rng.choice(len(firms), min(len(firms), int(c.get("random_pool", 800))), replace=False)))
     tick = firms["tickers"].map(first_ticker)
-    tickers = sorted({tick.iloc[i] for i in need if tick.iloc[i]})
+    tickers = sorted({tick.iloc[i] for i in need if isinstance(tick.iloc[i], str) and tick.iloc[i]})
     log.info("downloading weekly prices for %d tickers", len(tickers))
     rets = download_weekly_returns(tickers, c["start"], c["end"])
     met = comovement(q, by_q.values, firms, rets, k=k, seed=cfg["seed"])

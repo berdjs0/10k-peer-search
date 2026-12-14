@@ -140,3 +140,21 @@ mlflow:
   enabled: true
   tracking_uri: "sqlite:///mlflow.db"
   experiment: 10k-peer-search
+
+# ---------------- human-judged evaluation (judged/): make judged-run -> make judge -> make judged-eval
+judged:
+  queries: judged/queries.txt
+  pool: judged/pool.csv
+  qrels: judged/qrels.csv
+  dense_encoder: minilm_pca128      # best encoder of iteration 2
+  final_factory: "HNSW32,SQ8"       # production index for the `final` system
+  final_efSearch: 128
+  rrf_k: 60
+  pool_depth: 10
+
+# ---------------- scaling experiment: make scale
+scale:
+  sizes: [50000, 150000, 300000, 600000]
+  encoders: [minilm, minilm_pca128]
+  indexes: [flat, hnsw32, ivf, ivf_pq, hnsw32_sq8]
+  n_queries: 1000

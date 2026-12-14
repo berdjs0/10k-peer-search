@@ -4,7 +4,7 @@ ONLY ?=
 ARGS = --config $(CONFIG) $(if $(IT),--iteration $(IT)) $(if $(ONLY),--only $(ONLY))
 PS = python -m peersearch.cli
 
-.PHONY: install install-dev check-data prepare embed analyze eval-encoders eval-indexes comovement report all \
+.PHONY: judged-run judge judged-eval scale significance install install-dev check-data prepare embed analyze eval-encoders eval-indexes comovement report all \
         iter1 iter2 serve mlflow-ui test lint smoke docker clean-smoke
 
 install:            ## runtime + torch + data deps
@@ -30,6 +30,17 @@ comovement:         ## optional: stock-return co-movement of found peers
 	$(PS) comovement $(ARGS)
 report:             ## docs/RESULTS.md + plots
 	$(PS) report $(ARGS)
+
+judged-run:         ## BM25 + dense + hybrids on judged/queries.txt -> blind pool judged/pool.csv
+	$(PS) judged-run $(ARGS)
+judge:              ## label the pool 0/1/2 interactively -> judged/qrels.csv (resumable)
+	$(PS) judge $(ARGS)
+judged-eval:        ## nDCG/MAP/MRR on the judged set + paired significance tests
+	$(PS) judged-eval $(ARGS)
+scale:              ## indexes on 50k/150k/300k/600k chunks: build time, memory, latency, recall
+	$(PS) scale $(ARGS)
+significance:       ## paired tests between SIC-evaluation runs
+	$(PS) significance $(ARGS)
 
 iter1:              ## LSA vs MiniLM; Flat / HNSW / IVF
 	$(MAKE) embed eval-encoders eval-indexes IT=1

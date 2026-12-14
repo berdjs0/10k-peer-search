@@ -43,7 +43,7 @@ def comovement(q_fidxs, rankings, firms: pd.DataFrame, rets: pd.DataFrame, k: in
     rng = np.random.default_rng(seed)
     tick = firms["tickers"].map(first_ticker).values
     sic3 = (firms["sic"].fillna(-10).astype(int) // 10).values
-    have = np.array([t is not None and t in rets.columns for t in tick])
+    have = np.array([isinstance(t, str) and t in rets.columns for t in tick])
     pool = np.nonzero(have)[0]
 
     def corr(a, b):

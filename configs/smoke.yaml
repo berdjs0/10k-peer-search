@@ -35,3 +35,17 @@ mlflow:
   enabled: false
 report:
   output: docs/RESULTS_smoke.md
+judged:
+  queries: data_smoke/queries.txt
+  pool: data_smoke/judged_pool.csv
+  qrels: data_smoke/judged_qrels.csv
+  dense_encoder: lsa64
+scale:
+  sizes: [3000, 6000, 12000]
+  encoders: [lsa64, lsa64_pca16]
+  indexes: [flat, hnsw32, ivf, ivf_pq]
+  n_queries: 200
+significance:
+  pairs:
+    - [lsa64_pca16__flat__centroid, lsa64__flat__centroid]
+    - [lsa64__flat__chamfer, lsa64__flat__centroid]

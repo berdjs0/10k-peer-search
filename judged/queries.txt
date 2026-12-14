@@ -1,0 +1,21 @@
+# 20 free-text queries an analyst / investor would type. One per line; lines starting with # are ignored.
+online grocery delivery platform with couriers
+restaurant food delivery marketplace app
+meal kit subscription service delivering ingredients to homes
+ride-hailing and on-demand transportation network
+cloud-based video conferencing and collaboration software
+cybersecurity software protecting enterprise networks and endpoints
+electric vehicle manufacturer
+lithium-ion battery cells for electric vehicles and energy storage
+residential solar panel installation and leasing
+plant-based meat alternatives
+gene therapy for rare genetic diseases
+telehealth platform connecting patients with doctors virtually
+contract research organization running clinical trials for pharmaceutical companies
+bitcoin mining operations
+semiconductor chips for data centers and artificial intelligence
+online marketplace for handmade and vintage goods
+operator of casinos and resort hotels in Las Vegas
+offshore oil and gas drilling contractor
+craft beer brewery
+pet food and pet supplies retailer
