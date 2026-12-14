@@ -42,7 +42,7 @@ all: prepare iter1 iter2 report
 serve:
 	$(PS) serve --config $(CONFIG)
 mlflow-ui:
-	mlflow ui --backend-store-uri ./mlruns --port 5000
+	mlflow ui --backend-store-uri sqlite:///mlflow.db --port 5000
 
 test:
 	pytest -q

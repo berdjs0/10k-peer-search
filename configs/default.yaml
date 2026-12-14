@@ -9,7 +9,7 @@ data:
   text_column: section_1        # Item 1 "Business"
   min_item1_words: 200          # drops empty / "incorporated by reference" sections
   exclude_sic: [6770]           # blank-check shells (SPACs): boilerplate text, no real business
-  sec_user_agent: "Ilya Makarov your_email@example.com"   # SEC requires a real contact
+  sec_user_agent: "Ilya Makarov ilya.makarov@gmail.com"   
   sec_rate: 8                   # requests/second (SEC limit is 10)
   # local_path: data/raw/my_10k_item1/*.parquet          # for source: local (cik, year, text)
 
@@ -68,14 +68,14 @@ encoders:
     type: pca
     base: minilm
     dim: 64
-  - name: minilm_int8          # online query encoder on CPU; corpus stays fp32 (encoded offline)
-    iteration: 2
-    type: sentence_transformer
-    model: sentence-transformers/all-MiniLM-L6-v2
-    max_seq_length: 256
-    quantize: int8
-    query_only: true
-    corpus_from: minilm
+  # - name: minilm_int8          # online query encoder on CPU; corpus stays fp32 (encoded offline)
+  #   iteration: 2
+  #   type: sentence_transformer
+  #   model: sentence-transformers/all-MiniLM-L6-v2
+  #   max_seq_length: 256
+  #   quantize: int8
+  #   query_only: true
+  #   corpus_from: minilm
   # - name: minilm_ft          # optional: python scripts/finetune.py (contrastive, same-firm pairs)
   #   iteration: 2
   #   type: sentence_transformer
@@ -138,5 +138,5 @@ comovement:
 
 mlflow:
   enabled: true
-  tracking_uri: "file:./mlruns"
+  tracking_uri: "sqlite:///mlflow.db"
   experiment: 10k-peer-search

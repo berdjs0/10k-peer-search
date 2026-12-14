@@ -11,6 +11,11 @@ from pathlib import Path
 log = logging.getLogger(__name__)
 
 
+def mlflow_key(k: str) -> str:
+    """MLflow forbids '@' in names: ndcg@10 -> ndcg_at_10."""
+    return k.replace("@", "_at_")
+
+
 class Tracker:
     def __init__(self, cfg: dict, results_dir: Path):
         self.results_dir = results_dir
@@ -35,13 +40,16 @@ class Tracker:
         with open(self.results_dir / f"{table}.jsonl", "a") as f:
             f.write(json.dumps(rec, default=str) + "\n")
         if self.enabled:
-            with self.mlflow.start_run(run_name=run_name):
-                self.mlflow.set_tags({"table": table, **{k: str(v) for k, v in (tags or {}).items()}})
-                self.mlflow.log_params({k: str(v)[:250] for k, v in params.items()})
-                self.mlflow.log_metrics({k: float(v) for k, v in metrics.items()
-                                         if isinstance(v, (int, float)) and v == v})
-                for a in artifacts or []:
-                    if Path(a).exists():
-                        self.mlflow.log_artifact(str(a))
+            try:
+                with self.mlflow.start_run(run_name=run_name):
+                    self.mlflow.set_tags({"table": table, **{k: str(v) for k, v in (tags or {}).items()}})
+                    self.mlflow.log_params({mlflow_key(k): str(v)[:250] for k, v in params.items()})
+                    self.mlflow.log_metrics({mlflow_key(k): float(v) for k, v in metrics.items()
+                                             if isinstance(v, (int, float)) and v == v})
+                    for a in artifacts or []:
+                        if Path(a).exists():
+                            self.mlflow.log_artifact(str(a))
+            except Exception as e:  # noqa: BLE001  never let tracking kill an experiment
+                log.warning("MLflow logging failed (%s); run kept in jsonl", e)
         log.info("[%s] %s %s", table, run_name,
                  {k: round(v, 4) for k, v in metrics.items() if isinstance(v, float)})

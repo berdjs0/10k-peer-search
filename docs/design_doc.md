@@ -87,7 +87,7 @@ negatives) on positive pairs = two chunks of the same filing. It is self-supervi
 | minilm | all-MiniLM-L6-v2 | 384 | 6 layers, 22M params, fast |
 | bge_small | bge-small-en-v1.5 | 384 | 12 layers, 33M params, stronger on retrieval benchmarks |
 | minilm_pca128 / 64 | PCA on MiniLM | 128 / 64 | sized by the spectrum analysis |
-| minilm_int8 | dynamic int8 | 384 | **query-side only**: corpus is encoded offline in fp32, int8 speeds up online CPU query encoding |
+| minilm_int8 | dynamic int8 | 384 | query-side only; **tried, crashes on Apple Silicon (`qnnpack`)**, so vectors were compressed instead (PCA/SQ8/PQ) |
 | minilm_ft (opt.) | contrastive fine-tune | 384 | domain adaptation, same-filing positives |
 
 **Vector analytics → shrinking.** On a 50k sample we measure anisotropy (mean cosine of
