@@ -178,8 +178,9 @@ bootstrap 95% CI):
 
 Significant differences (paired tests, 1,000 queries): PCA-128 > MiniLM on nDCG (p = 0.013);
 MiniLM > LSA on MRR (p = 0.001); chunk aggregation > centroid on Hit@10 (+3 pp, p ≈ 0.003). Not
-significant: BGE vs MiniLM (p = 0.23), PCA-64 vs MiniLM (p = 0.14). The fine-tuned model is
-tested in [RESULTS, SIC significance tests](docs/RESULTS.md).
+significant: BGE vs MiniLM (p = 0.23), PCA-64 vs MiniLM (p = 0.14). **Fine-tuned MiniLM > MiniLM:
++0.012 nDCG@10 (p = 0.001), +0.017 MRR (p = 0.015)**; against PCA-128 the gain is borderline
+(p = 0.03 Wilcoxon / 0.08 permutation).
 
 ### 3. Chunk index (MiniLM vectors; latency = one kNN query, 1 thread)
 
@@ -211,7 +212,7 @@ tested in [RESULTS, SIC significance tests](docs/RESULTS.md).
    variance lives in 221 of 384 dims anyway.
 5. **Domain adaptation without labels gives the best encoder.** Contrastive fine-tuning on pairs of
    chunks from the same 10-K (20k pairs, minutes on the laptop, no SIC labels, evaluation firms
-   excluded) lifts nDCG@10 to 0.455, the best of all encoders.
+   excluded) lifts nDCG@10 to 0.455, significantly above MiniLM (p = 0.001), the best of all encoders.
 6. **Aggregation is a trade-off.** Firm centroids give the best overall ranking (nDCG). Chunk-level
    voting finds an exact-industry competitor more often (Hit@10 +3 pp, significant) and is what
    produces evidence passages.
