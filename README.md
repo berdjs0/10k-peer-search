@@ -7,6 +7,7 @@ it returns the firms with the most similar business, with the passage that match
 evidence.
 
 Course project, *Deep Learning for Search*, HSE, Fall 2026.
+Repository: **https://github.com/berdjs0/10k-peer-search**
 
 ```
 GET /firms/{cik}/peers?k=10        POST /search {"text": "..."}
@@ -266,7 +267,7 @@ hardware we shrank the *vectors* (PCA, SQ8, PQ) rather than the model.
 ## Quickstart
 
 ```bash
-git clone https://github.com/<you>/10k-peer-search && cd 10k-peer-search
+git clone https://github.com/berdjs0/10k-peer-search.git && cd 10k-peer-search
 python -m venv .venv && source .venv/bin/activate
 make install-dev                      # pip install -e ".[st,data,dev]"
 make smoke                            # synthetic end-to-end run, ~1 min, no downloads
